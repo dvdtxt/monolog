@@ -163,6 +163,13 @@ footer {
   color: var(--muted);
 }
 
+.monologlink {
+  color: #d6c60e;
+}
+.monologlink:visited {
+  color: #7d7300;
+}
+
 /* ── Index ───────────────────────────────────────────────────────────────── */
 
 .post-list {
