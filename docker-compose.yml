@@ -1,0 +1,16 @@
+services:
+  monolog:
+    container_name: monolog
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./posts:/blog/posts:ro
+    environment:
+      BLOG_TITLE: "my blog"
+      BLOG_AUTHOR: "dvdtxt"
+      BLOG_DESCRIPTION: "Otro friki"
+      BLOG_LANG: "en"
+      POSTS_DIR: "posts"
+      MAX_POST_BYTES: "1048576"  # 1 MB
+    restart: unless-stopped

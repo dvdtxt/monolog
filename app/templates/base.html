@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ blog_lang | default('en') }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ blog_title }}{% endblock %}</title>
+  {% block meta %}
+  {% if blog_description %}
+  <meta name="description" content="{{ blog_description }}" />
+  {% endif %}
+  {% endblock %}
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Apply saved theme before paint to avoid flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+</head>
+<body>
+  <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span id="theme-icon">☀</span>
+  </button>
+
+  <header>
+    <a href="/" class="site-title">{{ blog_title }}</a>
+    {% if blog_description %}
+    <span class="site-desc"> — {{ blog_description }}</span>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    {% if blog_author %}<span>{{ blog_author }}</span> · {% endif %}
+    <span>
+      {% if blog_lang == "en" %} ⚡ powered by monolog {% endif %}
+      {% if blog_lang == "es" %} ⚡ hecho con monolog {% endif %}
+    </span>
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const btn  = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+
+    function applyTheme(theme) {
+      html.setAttribute("data-theme", theme);
+      icon.textContent = theme === "dark" ? "☽" : "☀";
+      localStorage.setItem("theme", theme);
+    }
+
+    applyTheme(html.getAttribute("data-theme") || "light");
+
+    btn.addEventListener("click", function () {
+      const current = html.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

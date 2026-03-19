@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="post-list">
+  {% if posts %}
+    {% for post in posts %}
+    <article class="post-entry">
+      <span class="post-date">{{ post.date_str }}</span>
+      <a href="/{{ post.slug }}" class="post-link">{{ post.title }}</a>
+      {% if post.description %}
+      <p class="post-desc">{{ post.description }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  {% else %}
+    <p>
+      {% if blog_lang == "en" %} no posts yet. {% endif %}
+      {% if blog_lang == "es" %} pues aqui no hay nada. {% endif %}
+    </p>
+  {% endif %}
+</section>
+{% endblock %}

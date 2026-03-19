@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ code }} · {{ blog_title }}{% endblock %}
+
+{% block content %}
+<section class="error">
+  <p class="error-code">
+    {% if blog_lang == "en" %} What: {% endif %}
+    {% if blog_lang == "es" %} El que: {% endif %}
+    {{ code }}
+  </p>
+  <p class="error-msg">
+    {% if blog_lang == "en" %} Why: {% endif %}
+    {% if blog_lang == "es" %} El porqué:{% endif %}
+    {{ message }}
+  </p>
+  <nav class="post-nav">
+    <a href="/">
+      {% if blog_lang == "en" %} ← Back: {% endif %}
+      {% if blog_lang == "es" %} ← Atrás : {% endif %}
+    </a>
+  </nav>
+</section>
+{% endblock %}

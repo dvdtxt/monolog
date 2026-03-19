@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · {{ blog_title }}{% endblock %}
+
+{% block meta %}
+<meta name="description" content="{{ post.description if post.description else post.title }}" />
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ post.title }}</h1>
+    {% if post.date_str %}
+    <time>{{ post.date_str }}</time>
+    {% endif %}
+  </header>
+  <div class="post-body">
+    {{ post.body_html | safe }}
+  </div>
+  <nav class="post-nav">
+    <a href="/">
+      {% if blog_lang == "en" %} ← Back: {% endif %}
+      {% if blog_lang == "es" %} ← Atrás : {% endif %}
+    </a>  
+  </nav>
+</article>
+{% endblock %}
